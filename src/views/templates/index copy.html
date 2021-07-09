@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="jumbotron">
+  <h1 class="display-3">Tasks</h1>
+</div>
+{% if not tasks %}
+<div class="alert alert-info">
+  <strong>Info!</strong> There is no task to show.
+</div>
+{% endif %}
+<div class="row marketing">
+  <div class="col-lg-6">
+    {% for task in tasks %}
+    <h4>
+      {% if task.done %}
+      <i class="fa fa-check" aria-hidden="true"></i>
+      {% else %}
+      <i class="fa fa-times" aria-hidden="true"></i>
+      {% endif %}
+      {{ task.title }}
+    </h4>
+    <p>{{ task.description }}</p>
+    {% endfor %}
+  </div>
+</div>
+
+{% endblock %}

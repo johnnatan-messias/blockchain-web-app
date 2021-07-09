@@ -1,0 +1,96 @@
+version: 1
+formatters:
+  default:
+    format: '%(asctime)s [%(filename)s:%(lineno)s - %(funcName)s()] %(levelname)s: %(message)s'
+
+handlers:
+  console:
+    class: logging.StreamHandler
+    level: DEBUG
+    formatter: default
+    stream: ext://sys.stdout
+
+  handler_main_application:
+    class: logging.handlers.RotatingFileHandler
+    level: DEBUG
+    formatter: default
+    filename: ../logs/main_application.log
+    backupCount: 10
+    maxBytes: 1073741824
+
+  handler_route_response_4xx:
+    class: logging.handlers.RotatingFileHandler
+    level: DEBUG
+    formatter: default
+    filename: ../logs/route_response_4xx.log
+    backupCount: 10
+    maxBytes: 1073741824
+
+  handler_route_response_2xx:
+    class: logging.handlers.RotatingFileHandler
+    level: DEBUG
+    formatter: default
+    filename: ../logs/route_response_2xx.log
+    backupCount: 10
+    maxBytes: 1073741824
+
+  handler_scheduler:
+    class: logging.handlers.RotatingFileHandler
+    level: DEBUG
+    formatter: default
+    filename: ../logs/scheduler.log
+    backupCount: 10
+    maxBytes: 1073741824
+
+  handler_service_mempool:
+    class: logging.handlers.RotatingFileHandler
+    level: DEBUG
+    formatter: default
+    filename: ../logs/service_mempool.log
+    backupCount: 10
+    maxBytes: 1073741824
+
+  handler_repository:
+    class: logging.handlers.RotatingFileHandler
+    level: DEBUG
+    formatter: default
+    filename: ../logs/repository.log
+    backupCount: 10
+    maxBytes: 1073741824
+
+loggers:
+  logger_main_application:
+    level: DEBUG
+    handlers: [handler_main_application, console]
+    propagate: no
+
+  logger_route_response_4xx:
+    level: DEBUG
+    handlers: [handler_route_response_4xx]
+    propagate: no
+
+  logger_route_response_2xx:
+    level: DEBUG
+    handlers: [handler_route_response_2xx]
+    propagate: no
+
+  logger_scheduler:
+    level: DEBUG
+    handlers: [handler_scheduler]
+    propagate: no
+
+  logger_service_mempool:
+    level: DEBUG
+    handlers: [handler_service_mempool]
+    propagate: no
+
+  logger_repository:
+    level: DEBUG
+    handlers: [handler_repository]
+    propagate: no
+
+root:
+  level: DEBUG
+  handlers: [console]
+
+

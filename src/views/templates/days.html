@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div id="container" style="height: 500%"></div>
+
+<script type="text/javascript">
+    $.getJSON('/api/mempool/get_status', function (data) {
+        var data = data.response;
+        console.log(data);
+        var myDate = new Date(data.creation_time).toLocaleString();
+        var dom = document.getElementById("container");
+        var myChart = echarts.init(dom);
+        var app = {};
+        option = null;
+        app.title = 'Feerate';
+
+        option = {
+            title: {
+                text: 'MemPool: ' + data.tx_feerate_dist.ntx.toLocaleString() + ' transactions waiting for confirmation.',
+                subtext: 'Transactions per Day',
+                subtext: 'Last update on ' + myDate,
+            },
+            tooltip: {
+                trigger: 'axis',
+                axisPointer: {
+                    type: 'shadow'
+                }
+            },
+            legend: {
+                data: ["MPI Node", "Node B"]
+            },
+            grid: {
+                left: '3%',
+                right: '4%',
+                bottom: '3%',
+                containLabel: true
+            },
+            xAxis: {
+                type: 'value',
+                boundaryGap: [0, 0.01]
+            },
+            yAxis: {
+                type: 'category',
+                data: data.tx_day_dist.names
+            },
+            series: [
+                {
+                    name: "MPI Node",
+                    type: 'bar',
+                    label: {
+                        normal: {
+                            show: true,
+                            position: 'right'
+                        }
+                    },
+                    data: data.tx_day_dist.n_tx_per_day
+                },
+            ]
+        };
+        ;
+        if (option && typeof option === "object") {
+            myChart.setOption(option, true);
+        }
+    });
+</script>
+
+
+{% endblock %}

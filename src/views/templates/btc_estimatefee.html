@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div id="container" style="height: 500%"></div>
+
+<script type="text/javascript">
+    $.getJSON('/api/mempool/get_btc_estimatefee', function (data) {
+        var data = data.response;
+        console.log(data);
+        var myDate = new Date(data.creation_time).toLocaleString();
+        var data_values = data.estimatefee.map(function (x, idx) {
+            return [+x.blocks, +x.feerate * 1e5];
+        });
+
+        var dom = document.getElementById("container");
+        var myChart = echarts.init(dom);
+        var app = {};
+        option = null;
+        app.title = 'BTC Core Suggested Fee';
+
+        option = {
+            title: {
+                text: 'BTC Core Suggested Fee',
+                subtext: 'Last update on ' + myDate,
+                left: 'center'
+            },
+            tooltip: {
+                trigger: 'axis',
+                axisPointer: {
+                    type: 'cross'
+                }
+            },
+            dataZoom: [{
+                type: 'inside'
+            }, {
+                type: 'slider'
+            }],
+            grid: {
+                top: 80,
+                bottom: 90
+            },
+            xAxis: {
+                name: '#blocks',
+                nameLocation: 'middle',
+                nameGap: 30,
+                type: 'log',
+            },
+            yAxis: {
+                name: 'Satoshi per byte',
+                nameLocation: 'middle',
+                nameGap: 40,
+                type: 'value'
+            },
+            series: [{
+                data: data_values,
+                type: 'line'
+            }]
+        };
+        if (option && typeof option === "object") {
+            myChart.setOption(option, true);
+        }
+    });
+</script>
+
+
+{% endblock %}

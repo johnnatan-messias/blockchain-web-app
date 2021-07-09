@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="">
+  <meta name="author" content="">
+  <!--<link rel="icon" href="../../favicon.ico">-->
+
+  {% if user %}
+  <title>{{ user.nickname }} - bitcoin</title>
+  {% else %}
+  <title>Welcome to Bitcoin</title>
+  {% endif %}
+
+
+
+
+  <script src="/include/static/js/jquery-3.2.1.min.js"></script>
+  <script src="/include/static/js/bootstrap.min.js"></script>
+
+  <script type="text/javascript" src="/include/static/js/echarts.min.js"></script>
+  <script type="text/javascript" src="/include/static/js/echarts-gl.min.js"></script>
+  <script type="text/javascript" src="/include/static/js/ecStat.min.js"></script>
+  <script type="text/javascript" src="/include/static/js/dataTool.min.js"></script>
+  <script type="text/javascript" src="/include/static/js/china.js"></script>
+  <script type="text/javascript" src="/include/static/js/world.js"></script>
+  <script type="text/javascript" src="/include/static/js/bmap.min.js"></script>
+  <script type="text/javascript" src="/include/static/js/simplex.js"></script>
+  <!-- Custom styles for this template -->
+  <link href="/include/static/css/narrow-jumbotron.css" rel="stylesheet">
+  <link href="/include/static/font-awesome/css/font-awesome.min.css" rel="stylesheet">
+  <!-- Bootstrap core CSS -->
+  <link href="/include/static/css/bootstrap.min.css" rel="stylesheet" media="screen">
+
+</head>
+
+<body>
+
+  <div class="container">
+    <div class="header clearfix">
+      <nav>
+        <ul class="nav nav-pills float-right">
+          <li class="nav-item">
+            <a class="nav-link {% if page_ == 'Home' %}active{% endif %}" href="/index">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if page_ == 'About' %}active{% endif %}" href="/about">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if page_ == 'Contact' %}active{% endif %}" href="/contact">Contact</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if page_ == 'Feerate' %}active{% endif %}" href="/feerate">Feerate</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if page_ == 'Days' %}active{% endif %}" href="/days">Days</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if page_ == 'Size' %}active{% endif %}" href="/size_per_day">Size</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if page_ == 'Tx Order' %}active{% endif %}" href="/tx-order">Tx Order</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if page_ == 'BTC Estimate Fee' %}active{% endif %}" href="/btc_estimatefee">BTC
+              Estimate Fee</a>
+          </li>
+        </ul>
+      </nav>
+      <h3 class="text-muted">Bitcoin Mempool</h3>
+    </div>
+
+
+    {% block content %}{% endblock %}
+    <footer class="footer">
+      <p>&copy; <a href="https://www.mpi-sws.org">MPI-SWS 2020</a></p>
+    </footer>
+
+  </div> <!-- /container -->
+
+</body>
+
+</html>

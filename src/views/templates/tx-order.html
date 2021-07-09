@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div id="container" style="height: 600%"></div>
+
+<script type="text/javascript">
+    var dom = document.getElementById("container");
+    var myChart = echarts.init(dom);
+    var app = {};
+    option = null;
+    //cumsize: 0, feesize: 1, fee: 2, size: 3, tx_delay: 4, txid: 5, position: 6]
+
+    $.getJSON('/api/mempool/get_status_feerate_dist', function (data) {
+        var data = data.response;
+        console.log(data);
+        var myDate = new Date(data.creation_time).toLocaleString();
+
+        var data_values = data.tx_info.tx_cumsize.map(function (x, idx) {
+            return [+x, +data.tx_info.feesize[idx], +data.tx_info.tx_block_delay[idx]];
+        });
+
+        option = {
+            //legend: {
+            //    data: ['1990', '2015'],
+            //    top: 50
+            //},
+            title: {
+                text: 'Feerate distribution',
+                subtext: 'Last update on ' + myDate,
+                left: 'center'
+            },
+            tooltip: {
+                trigger: 'axis',
+                axisPointer: {
+                    type: 'cross'
+                }
+            },
+            visualMap: {
+                show: true,
+                type: 'continuous',
+                min: 0,
+                max: Math.max(...data.tx_info.tx_block_delay),
+                dimension: 2,
+                orient: 'vertical',
+                right: 10,
+                top: 'center',
+                text: ['High block delay', 'Low block delay'],
+                textGap: 20,
+                calculable: true,
+                inRange: {
+                    color: ['#fed976', '#fc4e2a', '#b10026']
+                }
+            },
+            dataZoom: [{
+                type: 'inside'
+            }, {
+                type: 'slider'
+            }],
+            grid: {
+                top: 80,
+                bottom: 90
+            },
+            xAxis: {
+                type: 'log',
+                name: 'Cumulative size (KB)',
+                nameLocation: 'middle',
+                nameGap: 30,
+            },
+            yAxis: {
+                type: 'log',
+                name: 'Satoshi per byte',
+                nameLocation: 'middle',
+                nameGap: 40,
+            },
+            series: [{
+                //name: '1990',
+                type: 'scatter',
+                //symbolSize: 10,
+
+                //symbolSize: function(data) {
+                //    return Math.sqrt(data[4]/4);
+                // },
+
+                label: {
+                    emphasis: {
+                        show: true,
+                        formatter: function (param) {
+                            return param.data[2] + ' block(s)';
+
+
+                            //cumsize: 0, feesize: 1, fee: 2, size: 3, tx_delay: 4, txid: 5, position: 6]
+                        },
+                        position: 'top'
+                    }
+                },
+
+                data: data_values
+            }]
+        };;
+        if (option && typeof option === "object") {
+            myChart.setOption(option, true);
+        }
+    });
+</script>
+
+
+{% endblock %}

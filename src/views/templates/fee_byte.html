@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html style="height: 100%">
+
+<head>
+    <meta charset="utf-8">
+</head>
+
+<body style="height: 100%; margin: 0">
+    <div id="container_stats_fees" style="height: 100%"></div>
+    <div id="container" style="height: 100%"></div>
+    <script type="text/javascript" src="include/js/echarts.min.js"></script>
+    <script type="text/javascript" src="include/js/echarts-gl.min.js"></script>
+    <script type="text/javascript" src="include/js/ecStat.min.js"></script>
+    <script type="text/javascript" src="include/js/dataTool.min.js"></script>
+    <script type="text/javascript" src="include/js/china.js"></script>
+    <script type="text/javascript" src="include/js/world.js"></script>
+    <script type="text/javascript" src="include/js/bmap.min.js"></script>
+    <script type="text/javascript" src="include/js/simplex.js"></script>
+    <script src="include/js/jquery-3.3.1.min.js"></script>
+    <script type="text/javascript">
+
+        function createRequestObject() {
+            var tmpXmlHttpObject;
+            //depending on what the browser supports, use the right way to create the XMLHttpRequest object
+            if (window.XMLHttpRequest) {
+                // Mozilla, Safari would use this method ...
+                tmpXmlHttpObject = new XMLHttpRequest();
+            } else if (window.ActiveXObject) {
+                // IE would use this method ...
+                tmpXmlHttpObject = new ActiveXObject("Microsoft.XMLHTTP");
+            }
+            return tmpXmlHttpObject;
+        }
+
+        //call the above function to create the XMLHttpRequest object
+        var http = createRequestObject();
+
+        function loadJson() {
+            http.open("GET", "../data/data.json");
+            http.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+            http.onreadystatechange = get_response;
+            http.send();
+        }
+
+
+        function get_response() {
+            if (http.readyState == 4) {
+                var response = http.responseText;
+                console.log(response)
+                dataAll = JSON.parse(response);
+                load_plots(dataAll);
+            }
+        }
+
+        // loadJson();
+
+        $.get('../data/data.json', function (data) {
+            dataAll = JSON.parse(data);
+            console.log(dataAll);
+            load_plots(dataAll);
+        });
+
+
+        function load_plots(dataAll) {
+
+            var dom = document.getElementById("container_stats_fees");
+            var myChart = echarts.init(dom);
+            var app = {};
+            option = null;
+
+            option = {
+                title: {
+                    text: 'MemPool Status',
+                    x: 'center',
+                    y: 0
+                },
+                grid: [
+                    { x: '7%', y: '7%', width: '38%', height: '38%' },
+                    { x2: '7%', y: '7%', width: '38%', height: '38%' },
+
+                ],
+                tooltip: {
+                    formatter: 'Group {a}: ({c})'
+                },
+                xAxis: [
+                    { gridIndex: 0 },
+                    { gridIndex: 1, scale: true, type: 'log' },
+
+                ],
+                yAxis: [
+                    { gridIndex: 0 },
+                    { gridIndex: 1, scale: true, type: 'log' },
+
+                ],
+                series: [
+                    {
+                        name: 'I',
+                        type: 'scatter',
+                        xAxisIndex: 0,
+                        yAxisIndex: 0,
+                        data: dataAll["fee_per_size"],
+                    },
+                    {
+                        name: 'II',
+                        type: 'scatter',
+                        xAxisIndex: 1,
+                        yAxisIndex: 1,
+                        data: dataAll["fee_per_size"],
+                    },
+                ]
+            };;
+            if (option && typeof option === "object") {
+                myChart.setOption(option, true);
+            }
+        }
+
+    </script>
+</body>
+
+</html>

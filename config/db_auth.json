@@ -1,0 +1,7 @@
+{
+  "host": "postgresql01.mpi-sws.org",
+  "port": 5432,
+  "user": "",
+  "password": "",
+  "db": "blockchain_projects"
+}
